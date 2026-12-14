@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Latihan Pencak Silat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div>
+        <span class="badge">DIKAPASITA • Metode Latihan Terstruktur</span>
+        <h1>Program Latihan Pencak Silat</h1>
+        <p class="subtitle">Generator sesi latihan, timer babak tanding, jadwal mingguan, dan referensi teknik dasar.</p>
+      </div>
+      <div class="progress-pill" id="overallProgress" aria-live="polite">
+        <span class="progress-label">Progres Sesi</span>
+        <strong id="progressPercent">0%</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Panel Konfigurasi Program -->
+    <section class="card config-card" aria-labelledby="config-title">
+      <h2 id="config-title">1. Atur Program Latihan</h2>
+      <form id="programForm" class="form-grid">
+        <div class="field">
+          <label for="levelSelect">Tingkatan Pesilat</label>
+          <select id="levelSelect" name="level">
+            <option value="pemula">Pemula (Dasar &amp; Kuda-Kuda)</option>
+            <option value="menengah" selected>Menengah (Kombinasi &amp; Stamina)</option>
+            <option value="atlet">Atlet / Prestasi (Intensitas Tinggi)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="categorySelect">Fokus / Kategori</label>
+          <select id="categorySelect" name="category">
+            <option value="tanding" selected>Tanding (Laga &amp; Taktik)</option>
+            <option value="seni">Seni (Tunggal / Ganda / Regu)</option>
+            <option value="fisik">Fisik &amp; Kondisi (HIIT &amp; Power)</option>
+            <option value="dasar">Teknik Dasar &amp; Keseimbangan</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="durationSelect">Target Durasi Sesi</label>
+          <select id="durationSelect" name="duration">
+            <option value="30">30 Menit (Singkat)</option>
+            <option value="45">45 Menit (Standar)</option>
+            <option value="60" selected>60 Menit (Penuh)</option>
+            <option value="90">90 Menit (Pemusatan Latihan)</option>
+          </select>
+        </div>
+
+        <div class="field action-field">
+          <button type="submit" class="btn btn-primary">Buat Program Latihan</button>
+        </div>
+      </form>
+
+      <div class="summary-strip" id="programSummary" aria-live="polite"></div>
+    </section>
+
+    <!-- Timer Babak Pencak Silat -->
+    <section class="card timer-card" aria-labelledby="timer-title">
+      <div class="section-head">
+        <h2 id="timer-title">2. Timer Babak &amp; Interval</h2>
+        <select id="timerPreset" aria-label="Preset Timer">
+          <option value="tanding">Tanding IPSI (3 × 2:00 / 1:00)</option>
+          <option value="hiit">HIIT Pukulan &amp; Tendangan (6 × 0:40 / 0:20)</option>
+          <option value="jurus">Latihan Jurus Seni (3 × 3:00 / 0:45)</option>
+        </select>
+      </div>
+
+      <div class="timer-display">
+        <span class="timer-phase" id="timerPhase">SIAP LATIHAN</span>
+        <div class="timer-clock" id="timerClock">02:00</div>
+        <div class="timer-meta" id="timerMeta">Babak 1 dari 3</div>
+      </div>
+
+      <div class="timer-controls">
+        <button type="button" id="startPauseBtn" class="btn btn-primary">Mulai</button>
+        <button type="button" id="nextPhaseBtn" class="btn btn-secondary">Lewati Fase</button>
+        <button type="button" id="resetTimerBtn" class="btn btn-ghost">Reset</button>
+      </div>
+    </section>
+
+    <!-- Rencana Sesi Latihan -->
+    <section class="card session-card" aria-labelledby="session-title">
+      <div class="section-head">
+        <h2 id="session-title">3. Rangkaian Sesi Hari Ini</h2>
+        <button type="button" id="resetChecklistBtn" class="btn btn-ghost btn-sm">Ulangi Checklist</button>
+      </div>
+      <div id="sessionContainer" class="session-list"></div>
+    </section>
+
+    <!-- Jadwal Mingguan & Referensi Teknik -->
+    <section class="card side-card" aria-labelledby="weekly-title">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="weekly" role="tab" aria-selected="true">Jadwal Mingguan</button>
+        <button type="button" class="tab-btn" data-tab="techniques" role="tab" aria-selected="false">Panduan Teknik</button>
+      </div>
+
+      <div id="weeklyPanel" class="tab-panel active">
+        <h2 id="weekly-title" class="sr-only">Jadwal Mingguan</h2>
+        <div id="weeklySchedule" class="weekly-list"></div>
+      </div>
+
+      <div id="techniquesPanel" class="tab-panel" hidden>
+        <div id="techniqueGuide" class="technique-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer container">
+    <p>Catatan: Sesuaikan intensitas dengan kondisi tubuh. Selalu lakukan pemanasan sendi sebelum tendangan tinggi atau bantingan.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
